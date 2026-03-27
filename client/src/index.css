@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-kinetic-cyan: #00E5FF;
+  --color-kinetic-yellow: #FFEB3B;
+  --color-kinetic-dark-bg: #121212;
+  --color-kinetic-dark-panel: #1a1a1f;
+  --color-kinetic-dark-card: #222228;
+  --color-kinetic-dark-border: #33333d;
+  --color-kinetic-gray-text: #8e8e99;
+  
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Montserrat', system-ui, sans-serif;
+  --font-display: 'Orbitron', system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-kinetic-dark-bg);
+  color: #e2e8f0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Kinetic Noir Custom Utilities */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.kinetic-panel {
+  background-color: var(--color-kinetic-dark-panel);
+  border-radius: 20px;
+}
+
+.kinetic-card {
+  background-color: var(--color-kinetic-dark-card);
+  border-radius: 16px;
+  border: 1px solid var(--color-kinetic-dark-border);
+  transition: all 0.3s ease;
+}
+
+.kinetic-card:hover {
+  border-color: rgba(0, 229, 255, 0.4);
+}
+
+.kinetic-card-active {
+  background-color: var(--color-kinetic-dark-card);
+  border-radius: 16px;
+  border: 1px solid rgba(0, 229, 255, 0.5);
+}
+
+/* Typography styles */
+.text-kinetic-cyan {
+  color: var(--color-kinetic-cyan);
+}
+
+.text-kinetic-yellow {
+  color: var(--color-kinetic-yellow);
+}
+
+.bg-kinetic-cyan {
+  background-color: var(--color-kinetic-cyan);
+}
+
+/* Buttons */
+.kinetic-btn-cyan {
+  background-color: var(--color-kinetic-cyan);
+  color: #000;
+  font-weight: 700;
+  border-radius: 9999px;
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.kinetic-btn-cyan:hover {
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.6);
+  transform: translateY(-1px);
+}
+
+/* Slanted glowing text effect */
+.glow-text-cyan {
+  text-shadow: 0 0 20px rgba(0, 229, 255, 0.6), 0 0 40px rgba(0, 229, 255, 0.3);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-kinetic-dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-kinetic-dark-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-kinetic-gray-text);
+}
