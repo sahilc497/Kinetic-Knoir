@@ -34,9 +34,9 @@ export default function Dashboard() {
   return (
     <div className="dashboard-container flex flex-col lg:flex-row h-full w-full">
       {/* Central Content Column */}
-      <div className="dashboard-main flex-1 p-4 md:p-6 lg:p-8 overflow-y-auto pt-16 md:pt-8">
+      <div className="dashboard-main flex-1 p-4 md:p-6 lg:p-8 overflow-y-auto pt-16 md:pt-8 flex flex-col">
         {/* Top Header */}
-        <div className="dashboard-header flex flex-col md:flex-row justify-between items-start md:items-start mb-6 md:mb-10 gap-4">
+        <div className="dashboard-header flex flex-col md:flex-row justify-between items-start md:items-start mb-4 md:mb-6 gap-4">
           <div className="min-w-0">
             <p className="font-display font-bold text-kinetic-yellow text-xs tracking-[0.2em] mb-2 uppercase">
               {workout.date} • {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
@@ -45,32 +45,46 @@ export default function Dashboard() {
               Let's crush today's workout
             </h1>
           </div>
-          <div className="dashboard-completed bg-[#1e1e24] p-4 md:p-6 rounded-3xl border border-kinetic-dark-border text-center min-w-[120px] flex-shrink-0">
+          <div className="dashboard-completed bg-[#1e1e24] p-3 md:p-6 rounded-3xl border border-kinetic-dark-border text-center min-w-[100px] md:min-w-[120px] flex-shrink-0">
             <p className="text-[10px] font-display font-bold text-gray-500 mb-1 tracking-widest uppercase">Completed</p>
-            <p className="text-2xl md:text-3xl font-display font-black text-kinetic-cyan glow-text-cyan">
-              {completedCount}<span className="text-gray-600 text-lg md:text-2xl">/{workout.exercises.length}</span>
+            <p className="text-xl md:text-3xl font-display font-black text-kinetic-cyan glow-text-cyan">
+              {completedCount}<span className="text-gray-600 text-base md:text-2xl">/{workout.exercises.length}</span>
             </p>
           </div>
         </div>
 
+        {/* Quick Progress Bar - Mobile Only */}
+        <div className="lg:hidden mb-4 bg-kinetic-dark-panel rounded-xl p-3 border border-kinetic-dark-border">
+          <div className="flex justify-between items-center mb-2">
+            <span className="text-xs font-display font-bold text-gray-400 tracking-widest">PROGRESS</span>
+            <span className="text-sm font-display font-bold text-kinetic-cyan">{progressPercentage}%</span>
+          </div>
+          <div className="h-2 w-full bg-kinetic-dark-card rounded-full overflow-hidden">
+            <div 
+              className="h-full bg-kinetic-cyan rounded-full transition-all duration-1000" 
+              style={{ width: `${progressPercentage}%` }}
+            />
+          </div>
+        </div>
+
         {/* Main Banner */}
-        <div className="dashboard-banner relative w-full h-56 md:h-72 lg:h-80 rounded-2xl lg:rounded-[40px] overflow-hidden mb-8 md:mb-12 border border-kinetic-dark-border group bg-kinetic-dark-panel">
+        <div className="dashboard-banner relative w-full h-40 md:h-72 lg:h-80 rounded-2xl lg:rounded-[40px] overflow-hidden mb-6 md:mb-8 lg:mb-12 border border-kinetic-dark-border group bg-kinetic-dark-panel">
            {/* Background Image Abstract / Dark */}
            <div className="absolute inset-0 bg-linear-to-br from-kinetic-dark-panel via-kinetic-dark-card to-kinetic-dark-bg opacity-80" />
-           <div className="absolute inset-0 flex flex-col justify-end p-4 md:p-8 lg:p-10">
-              <div className="bg-kinetic-cyan/10 text-kinetic-cyan text-[10px] font-display font-bold px-3 py-1 md:px-4 md:py-1.5 rounded-full w-fit mb-2 md:mb-4 border border-kinetic-cyan/30">
+           <div className="absolute inset-0 flex flex-col justify-end p-3 md:p-8 lg:p-10">
+              <div className="bg-kinetic-cyan/10 text-kinetic-cyan text-[9px] md:text-[10px] font-display font-bold px-2 py-0.5 md:px-4 md:py-1.5 rounded-full w-fit mb-1 md:mb-4 border border-kinetic-cyan/30">
                 STRENGTH PHASE
               </div>
-              <h2 className="font-display font-black text-4xl md:text-6xl lg:text-8xl italic text-kinetic-cyan glow-text-cyan tracking-tighter leading-[0.8]">
+              <h2 className="font-display font-black text-2xl md:text-6xl lg:text-8xl italic text-kinetic-cyan glow-text-cyan tracking-tighter leading-[0.8]">
                 {workout.type}
               </h2>
-              <div className="flex flex-col md:flex-row items-start md:items-center gap-3 md:gap-6 mt-4 md:mt-8 text-gray-400 font-display font-bold text-xs tracking-widest">
-                <span className="flex items-center gap-2">
-                  <div className="w-3 h-3 md:w-4 md:h-4 rounded-full border-2 border-kinetic-yellow flex-shrink-0" />
+              <div className="flex flex-col md:flex-row items-start md:items-center gap-2 md:gap-6 mt-2 md:mt-8 text-gray-400 font-display font-bold text-[9px] md:text-xs tracking-widest">
+                <span className="flex items-center gap-1 md:gap-2">
+                  <div className="w-2 h-2 md:w-4 md:h-4 rounded-full border-2 border-kinetic-yellow flex-shrink-0" />
                   75 MINS
                 </span>
-                <span className="flex items-center gap-2">
-                  <Flame size={14} className="text-kinetic-yellow flex-shrink-0" />
+                <span className="flex items-center gap-1 md:gap-2">
+                  <Flame size={12} className="text-kinetic-yellow flex-shrink-0 md:w-[14px]" />
                   {workout.exercises.reduce((sum, ex) => sum + (ex.calories || 0), 0)} KCAL
                 </span>
               </div>
@@ -82,13 +96,13 @@ export default function Dashboard() {
            </div>
         </div>
 
-        {/* Protocol List */}
-        <div className="mb-10 md:mb-20">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-4 md:mb-6 gap-2">
+        {/* Protocol List - Scrollable */}
+        <div className="flex-1 overflow-y-auto min-h-0">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-3 md:mb-6 gap-2 sticky top-0 bg-kinetic-dark-bg/80 backdrop-blur py-2 md:py-0 md:bg-transparent md:backdrop-blur-none">
             <h3 className="font-heading font-bold text-lg md:text-xl text-white">Exercise Protocol</h3>
             <span className="text-[10px] font-display font-bold text-gray-500 tracking-[0.3em] uppercase opacity-50">Phase 1 of 3</span>
           </div>
-          <div className="flex flex-col gap-3 md:gap-4">
+          <div className="flex flex-col gap-3 md:gap-4 pb-6">
             {workout.exercises.map((exercise, index) => (
               <ExerciseCard
                 key={exercise.name}
@@ -102,8 +116,8 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Right Metrics Column */}
-      <div className="dashboard-right-panel w-full lg:w-[380px] h-auto lg:h-full p-4 md:p-6 lg:p-8 border-t lg:border-t-0 lg:border-l border-kinetic-dark-border bg-kinetic-dark-bg overflow-y-auto">
+      {/* Right Metrics Column - Desktop Only */}
+      <div className="dashboard-right-panel hidden lg:flex w-full lg:w-[380px] h-full p-4 md:p-6 lg:p-8 border-t lg:border-t-0 lg:border-l border-kinetic-dark-border bg-kinetic-dark-bg overflow-y-auto flex-col">
         <div className="flex justify-end gap-2 md:gap-4 mb-6 md:mb-10">
           <button className="w-9 md:w-10 h-9 md:h-10 rounded-full bg-kinetic-dark-panel border border-kinetic-dark-border flex items-center justify-center text-gray-400 hover:text-white transition-colors flex-shrink-0">
             <Bell size={18} />
